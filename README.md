@@ -54,3 +54,10 @@ meaningful structure, convert it to a `dict` before logging.
   fields if that is not what you want.
 * The `separator` argument must be a non-empty string; an empty separator
   raises `ValueError` because it would make distinct paths indistinguishable.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
